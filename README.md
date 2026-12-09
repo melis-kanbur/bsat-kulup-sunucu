@@ -6,22 +6,22 @@
 
 ## Adımlar
 
-**Adım 1 — Makineyi tanıma:** `free -h`, `df -h /`, `nproc` ve `ip -br a` komutlarıyla bellek, kök disk, çekirdek sayısı ve IP adreslerine baktım. Makinede yaklaşık 1,9 GB bellek ve 2 çekirdek var. Diskin %27'si dolu, IP adresi 192.168.252.2.
+**Adım 1 — Makineyi tanıma:** İlk olarak makinenin bellek, disk, çekirdek sayısı ve IP adresi bilgilerini kontrol ettim. Makinede yaklaşık 1,9 GB bellek ve 2 çekirdek olduğunu gördüm. Diskin %27'sinin dolu olduğunu ve IP adresinin 192.168.252.2 olduğunu öğrendim.
 
-**Adım 2 — Kulüp klasörü:** `kulup` grubunu oluşturup kullanıcımı bu gruba ekledim. `/srv/kulup` klasörünü açtım, sahibini kendim, grubunu `kulup` yaptım ve izinleri 775 (`drwxrwxr-x`) olarak ayarladım.
+**Adım 2 — Kulüp klasörü:** kulup adında bir grup oluşturdum ve kullanıcı hesabımı bu gruba ekledim. Daha sonra `/srv/kulup` klasörünü oluşturdum. Klasörün sahibini kendim, grubunu kulup olarak ayarladım ve izinlerini 775 yaptım.
 
-**Adım 3 — Web sunucusu:** Nginx'i kurdum, ayar dosyasında portu 8007, sayfa klasörünü `/srv/kulup` yaptım. Ayarı `nginx -t` ile denetledim, servisi yeniden başlattım ve açılışta kendiliğinden başlaması için `enable` ettim.
+**Adım 3 — Web sunucusu:** Nginx kurulumunu yaptım. Portu 8007, web sayfalarının bulunduğu klasörü ise `/srv/kulup` olarak ayarladım. Ayarları kontrol ettikten sonra servisi yeniden başlattım ve bilgisayar açıldığında otomatik olarak başlamasını sağladım.
 
-**Adım 4 — Duyuru betiği:** `duyuru.sh` betiğinde duyuru sayısını `cat | wc -l` ile, zamanı `date` ile buldum. Betiğe çalıştırma izni verip bir kez elle çalıştırdım ve cron'a tam yoluyla her 5 dakikada bir çalışacak şekilde ekledim. Sonra yeni bir duyuru ekledim ve 5 dakika içinde sayfada göründüğünü kontrol ettim.
+**Adım 4 — Duyuru betiği:** Duyuru sayısını, tarihini gösteren ve duyurulardan web sayfası üreten bir betik oluşturdum. Betiğe çalıştırma izni verdim ve kendim çalıştırarak kontrol ettim. Daha sonra her 5 dakikada bir otomatik çalışmasını sağladım. Yeni bir duyuru ekleyerek sayfada görünüp görünmediğini kontrol ettim.
 
-**Adım 5 — Ağdan kontrol:** `ss -tln | grep 8007` ile Nginx'in 8007 portunu dinlediğini gördüm. `curl -I` ile sanal makinenin IP adresine istek attım ve yanıtın ilk satırında `200 OK` geldi.
+**Adım 5 — Ağ kontrolü:** Web sunucusunun 8007 portunda çalışıp çalışmadığını kontrol ettim. Ardından sanal makinenin IP adresine istek gönderdim ve başarılı bir yanıt aldım.
 
-**Adım 6 — Günlükler:** `journalctl -u nginx` ile servis günlüğünün, `tail` ile `/var/log/nginx/access.log` dosyasının son satırlarına baktım. Erişim günlüğünde isteğin hangi IP'den, ne zaman, hangi sayfaya geldiği ve yanıt kodu (200) görünüyor.
+**Adım 6 — Günlükler:** Nginx servisinin günlüklerini inceledim. Yapılan isteklerin hangi IP adresinden geldiğini, ne zaman yapıldığını, hangi sayfaya erişildiğini ve yanıt kodunu kontrol ettim.
 
-**Adım 7 — Yedek:** Ev dizinimde `yedek` klasörünü oluşturdum ve `/srv/kulup` klasörünü `tar -czf` ile tarihli bir arşive (`kulup-YYYY-AA-GG.tar.gz`) yedekledim. Arşivin içini açmadan `tar -tzf` ile listeledim.
+**Adım 7 — Yedek:** Ev dizinimde bir yedek klasörü oluşturdum. Kulüp klasörünün yedeğini tarih içeren bir arşiv dosyası olarak aldım. Daha sonra arşivin içeriğini açmadan kontrol ettim.
 
-**Adım 8 — README ve GitHub:** Her adımın sonunda ayrı bir commit yapıp depoyu GitHub'a gönderdim. Bu README dosyasını son adımda ekledim.
+**Adım 8 — README ve GitHub:** Yaptığım her adımın sonunda ayrı bir commit oluşturdum. Son olarak README dosyasını da ekleyerek projeyi GitHub'a gönderdim.
 
 ## Yapay zekâ kullanımı
 
-Komutlar Claude Code ile çalıştırıldı. Çıktıların açıklamasını Claude ile çalıştım.
+Komutlar Claude Code ile çalıştırıldı. Çıktıların açıklamasını Claude ile çalıştım. README'deki adım açıklamalarını kendim yazdım; Claude yalnızca bilgi hatası olup olmadığını kontrol etti.
