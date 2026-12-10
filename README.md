@@ -24,4 +24,4 @@
 
 ## Yapay zekâ kullanımı
 
-Komutlar Claude Code ile çalıştırıldı. Çıktıların açıklamasını Claude ile çalıştım. README'deki adım açıklamalarını kendim yazdım; Claude yalnızca bilgi hatası olup olmadığını kontrol etti.
+Ödevdeki bütün komutları ve duyuru.sh'deki iki eksik satırı Claude Code yazıp çalıştırdı; ben ne yapılacağını söyledim ve sonuçları kontrol ettim. Çıktıların açıklamasını Claude ile çalıştım. README'deki adım açıklamalarını kendim yazdım; Claude yalnızca bilgi hatası olup olmadığını kontrol etti.
